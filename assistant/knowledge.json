@@ -1,0 +1,22 @@
+[
+  {
+    "question": "what is raspberry pi",
+    "answer": "Raspberry Pi is a small single-board computer used for learning, automation, robotics and embedded projects."
+  },
+  {
+    "question": "what is internet of things",
+    "answer": "The Internet of Things connects physical devices to networks so they can collect and exchange data."
+  },
+  {
+    "question": "what is artificial intelligence",
+    "answer": "Artificial intelligence is the ability of computer systems to perform tasks that usually require human intelligence."
+  },
+  {
+    "question": "what is an esp32",
+    "answer": "ESP32 is a low-cost microcontroller family with wireless connectivity, commonly used in embedded and IoT projects."
+  },
+  {
+    "question": "what is offline assistant",
+    "answer": "An offline assistant processes speech and responds locally without needing an internet connection."
+  }
+]

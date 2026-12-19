@@ -1,0 +1,16 @@
+[Unit]
+Description=AI Mini Assistant Offline Voice Service
+After=sound.target
+
+[Service]
+Type=simple
+User=__RUN_USER__
+WorkingDirectory=__PROJECT_DIR__
+Environment=PYTHONUNBUFFERED=1
+ExecStart=__PROJECT_DIR__/.venv/bin/python -m assistant.main
+Restart=on-failure
+RestartSec=5
+SupplementaryGroups=audio
+
+[Install]
+WantedBy=multi-user.target
