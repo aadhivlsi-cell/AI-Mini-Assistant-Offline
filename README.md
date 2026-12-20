@@ -1,6 +1,12 @@
-# AI Mini Assistant — Offline Voice-Based Intelligent Assistant
+# Offline voice assistant for Raspberry Pi 4
 
-Complete Raspberry Pi 4 starter project for an English-only offline voice assistant.
+**Python · Vosk · eSpeak NG**
+
+Ask a Raspberry Pi a question and hear a spoken answer without sending audio to a cloud service. After setup, speech recognition and playback run locally.
+
+[Command handler](assistant/main.py) · [Local answers](assistant/knowledge.json) · [Microphone setup](config/README-I2S.md)
+
+Try “assistant, hello” and “assistant, help” first. **Known issue** — the time shortcut can intercept multiplication requests containing “times”.
 
 ## Hardware assumed
 - Raspberry Pi 4 Model B, Raspberry Pi OS 64-bit
@@ -62,3 +68,7 @@ sudo journalctl -u ai-mini-assistant -f
 
 ## Scope
 This complete starter handles voice commands, simple arithmetic, date/time, system status, and local knowledge entries. It is not a full offline conversational LLM. Open-ended reasoning would require adding a local language model, with additional storage and memory requirements.
+
+## Try your own version
+
+Add a new question and answer in `knowledge.json`, then test two different ways of asking it. Fork the repository to experiment and open an issue with your findings. If this guide helped you build the project, a star helps others find it.
