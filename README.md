@@ -1,10 +1,10 @@
-# Offline voice assistant for Raspberry Pi 4
+# Offline Raspberry Pi 4 voice assistant with Vosk
 
 **Python · Vosk · eSpeak NG**
 
-Ask a Raspberry Pi a question and hear a spoken answer without sending audio to a cloud service. After setup, speech recognition and playback run locally.
+Run English voice commands locally on a Raspberry Pi 4 using Python, an INMP441 microphone, Vosk and eSpeak NG.
 
-[Command handler](assistant/main.py) · [Local answers](assistant/knowledge.json) · [Microphone setup](config/README-I2S.md)
+[Project guide](https://aadhivlsi-cell.github.io/projects/raspberry-pi-voice-assistant.html) · [Source code](assistant/main.py) · [Local questions and answers](assistant/knowledge.json)
 
 Try “assistant, hello” and “assistant, help” first. **Known issue** — the time shortcut can intercept multiplication requests containing “times”.
 
@@ -54,7 +54,7 @@ source .venv/bin/activate
 python -m assistant.main
 ```
 
-Say “assistant, hello”, “assistant, what time is it?”, “assistant, calculate 25 times 4”, “assistant, system status”, or “assistant, help”. Say “assistant, goodbye” to stop. Set `WAKE_WORD_REQUIRED=false` in `.env` for continuous listening.
+Say “assistant, hello”, “assistant, what time is it?”, “assistant, system status”, or “assistant, help”. Say “assistant, goodbye” to stop. Set `WAKE_WORD_REQUIRED=false` in `.env` for continuous listening.
 
 Edit `assistant/knowledge.json` to add offline question/answer entries.
 
@@ -68,6 +68,10 @@ sudo journalctl -u ai-mini-assistant -f
 
 ## Scope
 This complete starter handles voice commands, simple arithmetic, date/time, system status, and local knowledge entries. It is not a full offline conversational LLM. Open-ended reasoning would require adding a local language model, with additional storage and memory requirements.
+
+## How does it work offline?
+
+The installer downloads the speech model and dependencies once. Vosk turns microphone audio into text. A Python command handler checks for supported commands or looks up an answer in a local JSON file. eSpeak NG reads the response aloud.
 
 ## Try your own version
 
